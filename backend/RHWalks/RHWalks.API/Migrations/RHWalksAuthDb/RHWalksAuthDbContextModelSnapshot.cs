@@ -4,14 +4,14 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using RHWalks.API.Data;
+using JobConnect.API.Data;
 
 #nullable disable
 
-namespace RHWalks.API.Migrations.RHWalksAuthDb
+namespace JobConnect.API.Migrations.JobConnectAuthDb
 {
-    [DbContext(typeof(RHWalksAuthDbContext))]
-    partial class RHWalksAuthDbContextModelSnapshot : ModelSnapshot
+    [DbContext(typeof(JobConnectAuthDbContext))]
+    partial class JobConnectAuthDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
         {

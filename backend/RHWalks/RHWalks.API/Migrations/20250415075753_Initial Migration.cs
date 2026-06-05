@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace RHWalks.API.Migrations
+namespace JobConnect.API.Migrations
 {
     /// <inheritdoc />
     public partial class InitialMigration : Migration

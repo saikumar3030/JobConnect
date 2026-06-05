@@ -1,4 +1,4 @@
-namespace RHWalks.API
+namespace JobConnect.API
 {
     public class WeatherForecast
     {

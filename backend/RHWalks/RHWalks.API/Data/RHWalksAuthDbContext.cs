@@ -2,11 +2,11 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace RHWalks.API.Data
+namespace JobConnect.API.Data
 {
-    public class RHWalksAuthDbContext : IdentityDbContext
+    public class JobConnectAuthDbContext : IdentityDbContext
     {
-        public RHWalksAuthDbContext(DbContextOptions<RHWalksAuthDbContext> options) : base(options)
+        public JobConnectAuthDbContext(DbContextOptions<JobConnectAuthDbContext> options) : base(options)
         {
 
         }

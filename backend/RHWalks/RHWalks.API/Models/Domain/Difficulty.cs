@@ -1,4 +1,4 @@
-﻿namespace RHWalks.API.Models.Domain
+﻿namespace JobConnect.API.Models.Domain
 {
     public class Difficulty
     {

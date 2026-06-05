@@ -2,12 +2,12 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using RHWalks.API.CustomActionFilters;
-using RHWalks.API.Models.Domain;
-using RHWalks.API.Models.DTO;
-using RHWalks.API.Repositories;
+using JobConnect.API.CustomActionFilters;
+using JobConnect.API.Models.Domain;
+using JobConnect.API.Models.DTO;
+using JobConnect.API.Repositories;
 
-namespace RHWalks.API.Controllers
+namespace JobConnect.API.Controllers
 {
     // api/walks
     [Route("api/[controller]")]

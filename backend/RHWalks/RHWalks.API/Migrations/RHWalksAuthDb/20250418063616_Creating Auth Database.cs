@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace RHWalks.API.Migrations.RHWalksAuthDb
+namespace JobConnect.API.Migrations.JobConnectAuthDb
 {
     /// <inheritdoc />
     public partial class CreatingAuthDatabase : Migration

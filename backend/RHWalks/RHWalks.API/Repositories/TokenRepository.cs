@@ -4,7 +4,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 
-namespace RHWalks.API.Repositories
+namespace JobConnect.API.Repositories
 {
     public class TokenRepository : ITokenRepository
     {

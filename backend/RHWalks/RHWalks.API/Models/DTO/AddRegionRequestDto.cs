@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace RHWalks.API.Models.DTO
+namespace JobConnect.API.Models.DTO
 {
     public class AddRegionRequestDto
     {

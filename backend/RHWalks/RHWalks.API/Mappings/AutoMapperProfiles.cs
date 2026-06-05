@@ -1,8 +1,8 @@
 ﻿using AutoMapper;
-using RHWalks.API.Models.Domain;
-using RHWalks.API.Models.DTO;
+using JobConnect.API.Models.Domain;
+using JobConnect.API.Models.DTO;
 
-namespace RHWalks.API.Mappings
+namespace JobConnect.API.Mappings
 {
     public class AutoMapperProfiles : Profile
     {

@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "Rh-Walk-app": {
+    "JobConnect": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -13,7 +13,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/rh-walk-app",
+            "outputPath": "dist/JobConnect",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -60,10 +60,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "Rh-Walk-app:build:production"
+              "buildTarget": "JobConnect:build:production"
             },
             "development": {
-              "buildTarget": "Rh-Walk-app:build:development"
+              "buildTarget": "JobConnect:build:development"
             }
           },
           "defaultConfiguration": "development"

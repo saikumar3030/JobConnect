@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace RHWalks.API.Migrations.RHWalksAuthDb
+namespace JobConnect.API.Migrations.JobConnectAuthDb
 {
     /// <inheritdoc />
     public partial class AddNewMigration : Migration

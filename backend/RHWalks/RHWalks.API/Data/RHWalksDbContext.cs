@@ -1,11 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using RHWalks.API.Models.Domain;
+using JobConnect.API.Models.Domain;
 
-namespace RHWalks.API.Data
+namespace JobConnect.API.Data
 {
-    public class RHWalksDbContext: DbContext
+    public class JobConnectDbContext: DbContext
     {
-        public RHWalksDbContext(DbContextOptions<RHWalksDbContext> dbContextOptions) : base(dbContextOptions)
+        public JobConnectDbContext(DbContextOptions<JobConnectDbContext> dbContextOptions) : base(dbContextOptions)
         {
 
         }

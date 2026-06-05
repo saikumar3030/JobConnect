@@ -5,13 +5,13 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using RHWalks.API.Data;
+using JobConnect.API.Data;
 
 #nullable disable
 
-namespace RHWalks.API.Migrations
+namespace JobConnect.API.Migrations
 {
-    [DbContext(typeof(RHWalksDbContext))]
+    [DbContext(typeof(JobConnectDbContext))]
     [Migration("20250417061730_Seeding Data for Difficulties and Regions")]
     partial class SeedingDataforDifficultiesandRegions
     {
@@ -25,7 +25,7 @@ namespace RHWalks.API.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("RHWalks.API.Models.Domain.Difficulty", b =>
+            modelBuilder.Entity("JobConnect.API.Models.Domain.Difficulty", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -57,7 +57,7 @@ namespace RHWalks.API.Migrations
                         });
                 });
 
-            modelBuilder.Entity("RHWalks.API.Models.Domain.Region", b =>
+            modelBuilder.Entity("JobConnect.API.Models.Domain.Region", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -120,7 +120,7 @@ namespace RHWalks.API.Migrations
                         });
                 });
 
-            modelBuilder.Entity("RHWalks.API.Models.Domain.Walk", b =>
+            modelBuilder.Entity("JobConnect.API.Models.Domain.Walk", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -155,15 +155,15 @@ namespace RHWalks.API.Migrations
                     b.ToTable("walks");
                 });
 
-            modelBuilder.Entity("RHWalks.API.Models.Domain.Walk", b =>
+            modelBuilder.Entity("JobConnect.API.Models.Domain.Walk", b =>
                 {
-                    b.HasOne("RHWalks.API.Models.Domain.Difficulty", "Difficulty")
+                    b.HasOne("JobConnect.API.Models.Domain.Difficulty", "Difficulty")
                         .WithMany()
                         .HasForeignKey("DifficultyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("RHWalks.API.Models.Domain.Region", "Region")
+                    b.HasOne("JobConnect.API.Models.Domain.Region", "Region")
                         .WithMany()
                         .HasForeignKey("RegionId")
                         .OnDelete(DeleteBehavior.Cascade)

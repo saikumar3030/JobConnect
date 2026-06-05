@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
-using RHWalks.API.Data;
-using RHWalks.API.Mappings;
-using RHWalks.API.Repositories;
+using JobConnect.API.Data;
+using JobConnect.API.Mappings;
+using JobConnect.API.Repositories;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Microsoft.AspNetCore.Identity;
@@ -21,7 +21,7 @@ builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo
     {
-        Title = "RH Walks API",
+        Title = "JobConnect API",
         Version = "v1",
         Description = "API for managing walking routes."
     });
@@ -56,11 +56,11 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 // Database Contexts
-builder.Services.AddDbContext<RHWalksDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("RHWalksConnectionString")));
+builder.Services.AddDbContext<JobConnectDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("JobConnectConnectionString")));
 
-builder.Services.AddDbContext<RHWalksAuthDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("RHWalksAuthConnectionString")));
+builder.Services.AddDbContext<JobConnectAuthDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("JobConnectAuthConnectionString")));
 
 // Repositories
 builder.Services.AddScoped<IRegionRepository, SQLRegionRepository>();
@@ -75,8 +75,8 @@ builder.Services.AddAutoMapper(typeof(AutoMapperProfiles));
 // Identity Configuration
 builder.Services.AddIdentityCore<IdentityUser>()
     .AddRoles<IdentityRole>()
-    .AddTokenProvider<DataProtectorTokenProvider<IdentityUser>>("RHWalks")
-    .AddEntityFrameworkStores<RHWalksAuthDbContext>()
+    .AddTokenProvider<DataProtectorTokenProvider<IdentityUser>>("JobConnect")
+    .AddEntityFrameworkStores<JobConnectAuthDbContext>()
     .AddDefaultTokenProviders();
 
 builder.Services.Configure<IdentityOptions>(options =>
@@ -125,7 +125,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI(c =>
     {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "RH Walks API v1");
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "JobConnect API v1");
     });
 }
 

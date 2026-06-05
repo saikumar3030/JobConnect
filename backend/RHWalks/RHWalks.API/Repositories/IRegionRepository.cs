@@ -1,6 +1,6 @@
-﻿using RHWalks.API.Models.Domain;
+﻿using JobConnect.API.Models.Domain;
 
-namespace RHWalks.API.Repositories
+namespace JobConnect.API.Repositories
 {
     public interface IRegionRepository
     {

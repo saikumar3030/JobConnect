@@ -1,11 +1,11 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using RHWalks.API.Models.Domain;
-using RHWalks.API.Models.DTO;
-using RHWalks.API.Repositories;
+using JobConnect.API.Models.Domain;
+using JobConnect.API.Models.DTO;
+using JobConnect.API.Repositories;
 
-namespace RHWalks.API.Controllers
+namespace JobConnect.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]

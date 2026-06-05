@@ -3,26 +3,26 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using RHWalks.API.CustomActionFilters;
-using RHWalks.API.Data;
-using RHWalks.API.Models.Domain;
-using RHWalks.API.Models.DTO;
-using RHWalks.API.Repositories;
+using JobConnect.API.CustomActionFilters;
+using JobConnect.API.Data;
+using JobConnect.API.Models.Domain;
+using JobConnect.API.Models.DTO;
+using JobConnect.API.Repositories;
 using System.Runtime.InteropServices.Marshalling;
 
-namespace RHWalks.API.Controllers
+namespace JobConnect.API.Controllers
 {
     // https://localhost:portnumber/api/regions
     [Route("api/[controller]")]
     [ApiController]
     public class RegionsController : ControllerBase
     {
-        private readonly RHWalksDbContext dbContext;
+        private readonly JobConnectDbContext dbContext;
         private readonly IRegionRepository regionRepository;
         private readonly IMapper mapper;
         private readonly ILogger<RegionsController> logger;
 
-        public RegionsController(RHWalksDbContext dbContext,
+        public RegionsController(JobConnectDbContext dbContext,
             IRegionRepository regionRepository,
             IMapper mapper,
             ILogger<RegionsController> logger)

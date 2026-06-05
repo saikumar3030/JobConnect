@@ -1,17 +1,17 @@
-﻿using RHWalks.API.Data;
-using RHWalks.API.Models.Domain;
+﻿using JobConnect.API.Data;
+using JobConnect.API.Models.Domain;
 
-namespace RHWalks.API.Repositories
+namespace JobConnect.API.Repositories
 {
     public class LocalImageRepository : IImageRepository
     {
         private readonly IWebHostEnvironment webHostEnvironment;
         private readonly IHttpContextAccessor httpContextAccessor;
-        private readonly RHWalksDbContext dbContext;
+        private readonly JobConnectDbContext dbContext;
 
         public LocalImageRepository(IWebHostEnvironment webHostEnvironment,
             IHttpContextAccessor httpContextAccessor,
-            RHWalksDbContext dbContext)
+            JobConnectDbContext dbContext)
         {
             this.webHostEnvironment = webHostEnvironment;
             this.httpContextAccessor = httpContextAccessor;

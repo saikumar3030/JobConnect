@@ -5,13 +5,13 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using RHWalks.API.Data;
+using JobConnect.API.Data;
 
 #nullable disable
 
-namespace RHWalks.API.Migrations.RHWalksAuthDb
+namespace JobConnect.API.Migrations.JobConnectAuthDb
 {
-    [DbContext(typeof(RHWalksAuthDbContext))]
+    [DbContext(typeof(JobConnectAuthDbContext))]
     [Migration("20250418063616_Creating Auth Database")]
     partial class CreatingAuthDatabase
     {

@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace RHWalks.API.Repositories
+namespace JobConnect.API.Repositories
 {
     public interface ITokenRepository
     {

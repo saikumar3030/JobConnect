@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using System.Net;
 
-namespace RHWalks.API.Middlewares
+namespace JobConnect.API.Middlewares
 {
     public class ExceptionHandlerMiddleware
     {

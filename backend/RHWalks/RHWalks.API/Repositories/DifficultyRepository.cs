@@ -1,14 +1,14 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using RHWalks.API.Data;
-using RHWalks.API.Models.Domain;
+using JobConnect.API.Data;
+using JobConnect.API.Models.Domain;
 
-namespace RHWalks.API.Repositories
+namespace JobConnect.API.Repositories
 {
     public class DifficultyRepository : IDifficultyRepository
     {
-        private readonly RHWalksDbContext dbContext;
+        private readonly JobConnectDbContext dbContext;
 
-        public DifficultyRepository(RHWalksDbContext dbContext)
+        public DifficultyRepository(JobConnectDbContext dbContext)
         {
             this.dbContext = dbContext;
         }

@@ -1,14 +1,14 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using RHWalks.API.Data;
-using RHWalks.API.Models.Domain;
+using JobConnect.API.Data;
+using JobConnect.API.Models.Domain;
 
-namespace RHWalks.API.Repositories
+namespace JobConnect.API.Repositories
 {
     public class SQLRegionRepository : IRegionRepository
     {
-        private readonly RHWalksDbContext dbContext;
+        private readonly JobConnectDbContext dbContext;
 
-        public SQLRegionRepository(RHWalksDbContext dbContext)
+        public SQLRegionRepository(JobConnectDbContext dbContext)
         {
             this.dbContext = dbContext;
         }

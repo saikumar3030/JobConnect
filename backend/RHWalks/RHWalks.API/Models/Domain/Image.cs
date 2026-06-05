@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 
-namespace RHWalks.API.Models.Domain
+namespace JobConnect.API.Models.Domain
 {
     public class Image
     {
