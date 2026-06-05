@@ -9,102 +9,102 @@ using JobConnect.API.Repositories;
 
 namespace JobConnect.API.Controllers
 {
-    // api/walks
+    // api/Jobs
     [Route("api/[controller]")]
     [ApiController]
-    public class WalksController : ControllerBase
+    public class JobsController : ControllerBase
     {
         private readonly IMapper mapper;
-        private readonly IWalkRepository walkRepository;
+        private readonly IJobRepository JobRepository;
 
-        public WalksController(IMapper mapper, IWalkRepository walkRepository)
+        public JobsController(IMapper mapper, IJobRepository JobRepository)
         {
             this.mapper = mapper;
-            this.walkRepository = walkRepository;
+            this.JobRepository = JobRepository;
         }
 
 
-        // CREATE Walk
-        // POST: /api/walks
+        // CREATE Job
+        // POST: /api/Jobs
         [Authorize(Roles = "Reader,Writer")]
         [HttpPost]
         [ValidateModel]
-        public async Task<IActionResult> Create([FromBody] AddWalkRequestDto addWalkRequestDto)
+        public async Task<IActionResult> Create([FromBody] AddJobRequestDto addJobRequestDto)
         {
-            var walkModel = mapper.Map<Walk>(addWalkRequestDto);
-            await walkRepository.CreateWalkAsync(walkModel);
+            var JobModel = mapper.Map<Job>(addJobRequestDto);
+            await JobRepository.CreateJobAsync(JobModel);
 
-            return Ok(mapper.Map<WalkDto>(walkModel));
+            return Ok(mapper.Map<JobDto>(JobModel));
         }
 
 
-        // GET Walks
-        // GET: /api/walks?filterOn=Name&filterQuery=Track&sortBy=Name&isAscending=true&pageNumber=1&pageSize=10
+        // GET Jobs
+        // GET: /api/Jobs?filterOn=Name&filterQuery=Track&sortBy=Name&isAscending=true&pageNumber=1&pageSize=10
         [Authorize(Roles = "Reader,Writer")]
         [HttpGet]
         public async Task<IActionResult> GetAll([FromQuery] string? filterOn, [FromQuery] string? filterQuery,
         [FromQuery] string? sortBy, [FromQuery] bool? isAscending,
         [FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 30)
         {
-            var walksModel = await walkRepository.GetAllWalkAsync(filterOn, filterQuery, sortBy,
+            var JobsModel = await JobRepository.GetAllJobAsync(filterOn, filterQuery, sortBy,
                     isAscending ?? true, pageNumber, pageSize);
 
-            return Ok(mapper.Map<List<WalkDto>>(walksModel));
+            return Ok(mapper.Map<List<JobDto>>(JobsModel));
         }
 
 
-        // Get Walk By Id
-        // GET: /api/Walks/{id}
+        // Get Job By Id
+        // GET: /api/Jobs/{id}
         [Authorize(Roles = "Reader,Writer")]
         [HttpGet]
         [Route("{id:Guid}")]
         public async Task<IActionResult> GetById([FromRoute] Guid id)
         {
-            var walkModel = await walkRepository.GetWalkByIdAsync(id);
+            var JobModel = await JobRepository.GetJobByIdAsync(id);
 
-            if (walkModel == null)
+            if (JobModel == null)
             {
                 return NotFound();
             }
 
-            return Ok(mapper.Map<WalkDto>(walkModel));
+            return Ok(mapper.Map<JobDto>(JobModel));
         }
 
-        // Update Walk By Id
-        // PUT: /api/Walks/{id}
+        // Update Job By Id
+        // PUT: /api/Jobs/{id}
         [Authorize(Roles = "Reader,Writer")]
         [HttpPut]
         [Route("{id:Guid}")]
         [ValidateModel]
-        public async Task<IActionResult> Update([FromRoute] Guid id, UpdateWalkRequestDto updateWalkRequestDto)
+        public async Task<IActionResult> Update([FromRoute] Guid id, UpdateJobRequestDto updateJobRequestDto)
         {
-            var walkModel = mapper.Map<Walk>(updateWalkRequestDto);
-            walkModel = await walkRepository.UpdateWalkAsync(id, walkModel);
+            var JobModel = mapper.Map<Job>(updateJobRequestDto);
+            JobModel = await JobRepository.UpdateJobAsync(id, JobModel);
 
-            if (walkModel == null)
+            if (JobModel == null)
             {
                 return NotFound();
             }
 
-            return Ok(mapper.Map<WalkDto>(walkModel));
+            return Ok(mapper.Map<JobDto>(JobModel));
         }
 
 
-        // Delete a Walk By Id
-        // DELETE: /api/Walks/{id}
+        // Delete a Job By Id
+        // DELETE: /api/Jobs/{id}
         [Authorize(Roles = "Reader,Writer")]
         [HttpDelete]
         [Route("{id:Guid}")]
         public async Task<IActionResult> Delete([FromRoute] Guid id)
         {
-            var deletedWalkModel = await walkRepository.DeleteWalkAsync(id);
+            var deletedJobModel = await JobRepository.DeleteJobAsync(id);
 
-            if (deletedWalkModel == null)
+            if (deletedJobModel == null)
             {
                 return NotFound();
             }
 
-            return Ok(mapper.Map<WalkDto>(deletedWalkModel));
+            return Ok(mapper.Map<JobDto>(deletedJobModel));
         }
 
 

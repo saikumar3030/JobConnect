@@ -12,8 +12,8 @@ using JobConnect.API.Data;
 namespace JobConnect.API.Migrations
 {
     [DbContext(typeof(JobConnectDbContext))]
-    [Migration("20250417061730_Seeding Data for Difficulties and Regions")]
-    partial class SeedingDataforDifficultiesandRegions
+    [Migration("20250417061730_Seeding Data for Difficulties and Companys")]
+    partial class SeedingDataforDifficultiesandCompanys
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,7 +25,7 @@ namespace JobConnect.API.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("JobConnect.API.Models.Domain.Difficulty", b =>
+            modelBuilder.Entity("JobConnect.API.Models.Domain.JobCategory", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -57,7 +57,7 @@ namespace JobConnect.API.Migrations
                         });
                 });
 
-            modelBuilder.Entity("JobConnect.API.Models.Domain.Region", b =>
+            modelBuilder.Entity("JobConnect.API.Models.Domain.Company", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -67,7 +67,7 @@ namespace JobConnect.API.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("RegionImageUrl")
+                    b.Property<string>("CompanyImageUrl")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("code")
@@ -76,14 +76,14 @@ namespace JobConnect.API.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("regions");
+                    b.ToTable("Companys");
 
                     b.HasData(
                         new
                         {
                             Id = new Guid("f7248fc3-2585-4efb-8d1d-1c555f4087f6"),
                             Name = "Riyadh",
-                            RegionImageUrl = "https://images.pexels.com/photos/5169056/pexels-photo-5169056.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                            CompanyImageUrl = "https://images.pexels.com/photos/5169056/pexels-photo-5169056.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
                             code = "ASP"
                         },
                         new
@@ -102,14 +102,14 @@ namespace JobConnect.API.Migrations
                         {
                             Id = new Guid("cfa06ed2-bf65-4b65-93ed-c9d286ddb0de"),
                             Name = "London",
-                            RegionImageUrl = "https://images.pexels.com/photos/4350631/pexels-photo-4350631.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                            CompanyImageUrl = "https://images.pexels.com/photos/4350631/pexels-photo-4350631.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
                             code = "UK"
                         },
                         new
                         {
                             Id = new Guid("906cb139-415a-4bbb-a174-1a1faf9fb1f6"),
                             Name = "Makkah",
-                            RegionImageUrl = "https://images.pexels.com/photos/13918194/pexels-photo-13918194.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                            CompanyImageUrl = "https://images.pexels.com/photos/13918194/pexels-photo-13918194.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
                             code = "Mak"
                         },
                         new
@@ -120,7 +120,7 @@ namespace JobConnect.API.Migrations
                         });
                 });
 
-            modelBuilder.Entity("JobConnect.API.Models.Domain.Walk", b =>
+            modelBuilder.Entity("JobConnect.API.Models.Domain.Job", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -130,7 +130,7 @@ namespace JobConnect.API.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("DifficultyId")
+                    b.Property<Guid>("JobCategoryId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<double>("LengthInKm")
@@ -140,38 +140,38 @@ namespace JobConnect.API.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("RegionId")
+                    b.Property<Guid>("CompanyId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("WalkImageUrl")
+                    b.Property<string>("JobImageUrl")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("DifficultyId");
+                    b.HasIndex("JobCategoryId");
 
-                    b.HasIndex("RegionId");
+                    b.HasIndex("CompanyId");
 
-                    b.ToTable("walks");
+                    b.ToTable("Jobs");
                 });
 
-            modelBuilder.Entity("JobConnect.API.Models.Domain.Walk", b =>
+            modelBuilder.Entity("JobConnect.API.Models.Domain.Job", b =>
                 {
-                    b.HasOne("JobConnect.API.Models.Domain.Difficulty", "Difficulty")
+                    b.HasOne("JobConnect.API.Models.Domain.JobCategory", "JobCategory")
                         .WithMany()
-                        .HasForeignKey("DifficultyId")
+                        .HasForeignKey("JobCategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("JobConnect.API.Models.Domain.Region", "Region")
+                    b.HasOne("JobConnect.API.Models.Domain.Company", "Company")
                         .WithMany()
-                        .HasForeignKey("RegionId")
+                        .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Difficulty");
+                    b.Navigation("JobCategory");
 
-                    b.Navigation("Region");
+                    b.Navigation("Company");
                 });
 #pragma warning restore 612, 618
         }

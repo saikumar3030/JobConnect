@@ -25,7 +25,7 @@ namespace JobConnect.API.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("JobConnect.API.Models.Domain.Difficulty", b =>
+            modelBuilder.Entity("JobConnect.API.Models.Domain.JobCategory", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -40,7 +40,7 @@ namespace JobConnect.API.Migrations
                     b.ToTable("Difficulties");
                 });
 
-            modelBuilder.Entity("JobConnect.API.Models.Domain.Region", b =>
+            modelBuilder.Entity("JobConnect.API.Models.Domain.Company", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -50,7 +50,7 @@ namespace JobConnect.API.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("RegionImageUrl")
+                    b.Property<string>("CompanyImageUrl")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("code")
@@ -59,10 +59,10 @@ namespace JobConnect.API.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("regions");
+                    b.ToTable("Companys");
                 });
 
-            modelBuilder.Entity("JobConnect.API.Models.Domain.Walk", b =>
+            modelBuilder.Entity("JobConnect.API.Models.Domain.Job", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -72,7 +72,7 @@ namespace JobConnect.API.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("DifficultyId")
+                    b.Property<Guid>("JobCategoryId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<double>("LengthInKm")
@@ -82,38 +82,38 @@ namespace JobConnect.API.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("RegionId")
+                    b.Property<Guid>("CompanyId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("WalkImageUrl")
+                    b.Property<string>("JobImageUrl")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("DifficultyId");
+                    b.HasIndex("JobCategoryId");
 
-                    b.HasIndex("RegionId");
+                    b.HasIndex("CompanyId");
 
-                    b.ToTable("walks");
+                    b.ToTable("Jobs");
                 });
 
-            modelBuilder.Entity("JobConnect.API.Models.Domain.Walk", b =>
+            modelBuilder.Entity("JobConnect.API.Models.Domain.Job", b =>
                 {
-                    b.HasOne("JobConnect.API.Models.Domain.Difficulty", "Difficulty")
+                    b.HasOne("JobConnect.API.Models.Domain.JobCategory", "JobCategory")
                         .WithMany()
-                        .HasForeignKey("DifficultyId")
+                        .HasForeignKey("JobCategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("JobConnect.API.Models.Domain.Region", "Region")
+                    b.HasOne("JobConnect.API.Models.Domain.Company", "Company")
                         .WithMany()
-                        .HasForeignKey("RegionId")
+                        .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Difficulty");
+                    b.Navigation("JobCategory");
 
-                    b.Navigation("Region");
+                    b.Navigation("Company");
                 });
 #pragma warning restore 612, 618
         }

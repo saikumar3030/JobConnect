@@ -9,12 +9,12 @@ namespace JobConnect.API.Controllers
     [ApiController]
     public class DifficultiesController : ControllerBase
     {
-        private readonly IDifficultyRepository difficultyRepository;
+        private readonly IJobCategoryRepository JobCategoryRepository;
         private readonly IMapper mapper;
 
-        public DifficultiesController(IDifficultyRepository difficultyRepository, IMapper mapper)
+        public DifficultiesController(IJobCategoryRepository JobCategoryRepository, IMapper mapper)
         {
-            this.difficultyRepository = difficultyRepository;
+            this.JobCategoryRepository = JobCategoryRepository;
             this.mapper = mapper;
         }
 
@@ -22,10 +22,10 @@ namespace JobConnect.API.Controllers
         [HttpGet]
         public async Task<IActionResult> GetAllDifficulties()
         {
-            var difficultiesDomain = await difficultyRepository.GetAllAsync();
+            var difficultiesDomain = await JobCategoryRepository.GetAllAsync();
 
             // Map Domain to DTO using AutoMapper
-            var difficultiesDTO = mapper.Map<List<DifficultyDto>>(difficultiesDomain);
+            var difficultiesDTO = mapper.Map<List<JobCategoryDto>>(difficultiesDomain);
 
             return Ok(difficultiesDTO);
         }

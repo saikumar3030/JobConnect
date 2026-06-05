@@ -8,8 +8,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonModule } from '@angular/common';
 
 import { AuthService } from '../../services/auth.service';
-import { WalkService } from '../../services/walk.service';
-import { RegionService } from '../../services/region.service';
+import { JobService } from '../../services/Job.service';
+import { CompanyService } from '../../services/Company.service';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -23,8 +23,8 @@ import { MatSortModule } from '@angular/material/sort';
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  templateUrl: './region-management.component.html',
-  styleUrls: ['./region-management.component.css'],
+  templateUrl: './Company-management.component.html',
+  styleUrls: ['./Company-management.component.css'],
   imports: [
     CommonModule,
     MatToolbarModule,
@@ -36,23 +36,23 @@ import { MatSortModule } from '@angular/material/sort';
     MatSortModule
   ]
 })
-export class RegionComponent implements OnInit, AfterViewInit {
+export class CompanyComponent implements OnInit, AfterViewInit {
   userRole = '';
-  regionsDataSource = new MatTableDataSource<any>();
-  walksDataSource = new MatTableDataSource<any>();
+  CompanysDataSource = new MatTableDataSource<any>();
+  JobsDataSource = new MatTableDataSource<any>();
 
   displayedColumns: string[] = ['name', 'code', 'actions'];
-  walksDisplayedColumns: string[] = ['name', 'region', 'length', 'difficulty', 'actions'];
+  JobsDisplayedColumns: string[] = ['name', 'Company', 'length', 'JobCategory', 'actions'];
 
-  @ViewChild('walksPaginator') walksPaginator!: MatPaginator;
-  @ViewChild('regionsPaginator') regionsPaginator!: MatPaginator;
-  @ViewChild('walksSort') walksSort!: MatSort;
-  @ViewChild('regionsSort') regionsSort!: MatSort;
+  @ViewChild('JobsPaginator') JobsPaginator!: MatPaginator;
+  @ViewChild('CompanysPaginator') CompanysPaginator!: MatPaginator;
+  @ViewChild('JobsSort') JobsSort!: MatSort;
+  @ViewChild('CompanysSort') CompanysSort!: MatSort;
 
   constructor(
     private authService: AuthService,
-    private walkService: WalkService,
-    private regionService: RegionService,
+    private JobService: JobService,
+    private CompanyService: CompanyService,
     private router: Router,
     private dialog: MatDialog,
     private snackBar: MatSnackBar
@@ -60,29 +60,29 @@ export class RegionComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.userRole = this.authService.getUserRoles().join(', ') || 'Unknown';
-    this.loadRegions();
+    this.loadCompanys();
   }
 
   ngAfterViewInit(): void {
-    this.regionsDataSource.paginator = this.regionsPaginator;
+    this.CompanysDataSource.paginator = this.CompanysPaginator;
 
-    this.regionsDataSource.sort = this.regionsSort;
+    this.CompanysDataSource.sort = this.CompanysSort;
   }
 
-  goToWalks(): void {
-    this.router.navigate(['/walks-management']);
+  goToJobs(): void {
+    this.router.navigate(['/Jobs-management']);
   }
 
-  loadRegions(): void {
-    this.regionService.getAllRegions().subscribe(regions => {
-      this.regionsDataSource.data = regions;
-      this.regionsDataSource.sort = this.regionsSort;
+  loadCompanys(): void {
+    this.CompanyService.getAllCompanys().subscribe(Companys => {
+      this.CompanysDataSource.data = Companys;
+      this.CompanysDataSource.sort = this.CompanysSort;
     });
   }
 
-  applyRegionFilter(event: Event): void {
+  applyCompanyFilter(event: Event): void {
     const value = (event.target as HTMLInputElement).value.trim().toLowerCase();
-    this.regionsDataSource.filter = value;
+    this.CompanysDataSource.filter = value;
   }
 
   logout(): void {
@@ -98,27 +98,27 @@ export class RegionComponent implements OnInit, AfterViewInit {
     this.router.navigate(['/dashboard']);
   }
 
-  addRegion(): void {
-    this.router.navigate(['/regions/add']);
+  addCompany(): void {
+    this.router.navigate(['/Companys/add']);
   }
 
-  editRegion(region: any): void {
-    this.router.navigate(['/regions/edit', region.id]);
+  editCompany(Company: any): void {
+    this.router.navigate(['/Companys/edit', Company.id]);
   }
 
-  deleteRegion(region: any): void {
+  deleteCompany(Company: any): void {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       data: {
-        title: 'Delete Region',
-        message: `Are you sure you want to delete the region "${region.name}"?`
+        title: 'Delete Company',
+        message: `Are you sure you want to delete the Company "${Company.name}"?`
       }
     });
 
     dialogRef.afterClosed().subscribe(confirmed => {
       if (confirmed) {
-        this.regionService.deleteRegion(region.id).subscribe(() => {
-          this.loadRegions();
-          this.showSuccessMessage('Region deleted successfully.');
+        this.CompanyService.deleteCompany(Company.id).subscribe(() => {
+          this.loadCompanys();
+          this.showSuccessMessage('Company deleted successfully.');
         });
       }
     });

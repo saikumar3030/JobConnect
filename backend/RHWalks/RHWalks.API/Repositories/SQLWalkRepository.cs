@@ -5,48 +5,48 @@ using System.Globalization;
 
 namespace JobConnect.API.Repositories
 {
-    public class SQLWalkRepository : IWalkRepository
+    public class SQLJobRepository : IJobRepository
     {
         private readonly JobConnectDbContext dbContext;
 
-        public SQLWalkRepository(JobConnectDbContext dbContext)
+        public SQLJobRepository(JobConnectDbContext dbContext)
         {
             this.dbContext = dbContext;
         }
-        public async Task<Walk> CreateWalkAsync(Walk walk)
+        public async Task<Job> CreateJobAsync(Job Job)
         {
-            await dbContext.walks.AddAsync(walk);
+            await dbContext.Jobs.AddAsync(Job);
             await dbContext.SaveChangesAsync();
-            return walk;
+            return Job;
         }
 
-        public async Task<Walk?> DeleteWalkAsync(Guid id)
+        public async Task<Job?> DeleteJobAsync(Guid id)
         {
-            var existingWalk = await dbContext.walks.FirstOrDefaultAsync(x => x.Id == id);
+            var existingJob = await dbContext.Jobs.FirstOrDefaultAsync(x => x.Id == id);
 
-            if (existingWalk == null)
+            if (existingJob == null)
             {
                 return null;
             }
 
-            dbContext.walks.Remove(existingWalk);
+            dbContext.Jobs.Remove(existingJob);
             await dbContext.SaveChangesAsync();
 
-            return existingWalk;
+            return existingJob;
         }
 
-        public async Task<List<Walk>> GetAllWalkAsync(string? filterOn = null, string? filterQuery = null,
+        public async Task<List<Job>> GetAllJobAsync(string? filterOn = null, string? filterQuery = null,
         string? sortBy  = null, bool? isAscending = true , int pageNumber = 1, int pageSize = 10)
 
         {
           
-            var walks = dbContext.walks.Include("Difficulty").Include("Region").AsQueryable();
+            var Jobs = dbContext.Jobs.Include("JobCategory").Include("Company").AsQueryable();
 
             // For Filtering 
             if(string.IsNullOrWhiteSpace(filterOn) == false && string.IsNullOrWhiteSpace(filterQuery) == false)
             {
                 if (filterOn.Equals("Name", StringComparison.OrdinalIgnoreCase))
-                    walks = walks.Where(x => x.Name.Contains(filterQuery));
+                    Jobs = Jobs.Where(x => x.Name.Contains(filterQuery));
             }
 
             // For Sorting
@@ -54,50 +54,50 @@ namespace JobConnect.API.Repositories
             {
                 if (sortBy.Equals("Name", StringComparison.OrdinalIgnoreCase))
                 {
-                    walks = walks.OrderBy(x => x.Name);
+                    Jobs = Jobs.OrderBy(x => x.Name);
                 }
             }
 
             // For pagination
             var skipResults = (pageNumber - 1) * pageSize;
 
-            return await walks.Skip(skipResults).Take(pageSize).ToListAsync();
+            return await Jobs.Skip(skipResults).Take(pageSize).ToListAsync();
 
 
-            //return await dbContext.walks
-            //    .Include("Difficulty")
-            //    .Include("Region").ToListAsync();
+            //return await dbContext.Jobs
+            //    .Include("JobCategory")
+            //    .Include("Company").ToListAsync();
 
 
         }
 
-        public async Task<Walk?> GetWalkByIdAsync(Guid id)
+        public async Task<Job?> GetJobByIdAsync(Guid id)
         {
-            return await dbContext.walks
-                .Include("Difficulty")
-                .Include("Region")
+            return await dbContext.Jobs
+                .Include("JobCategory")
+                .Include("Company")
                 .FirstOrDefaultAsync(x => x.Id == id);
         }
 
-        public async Task<Walk?> UpdateWalkAsync(Guid id, Walk walk)
+        public async Task<Job?> UpdateJobAsync(Guid id, Job Job)
         {
-            var existingWalk = await dbContext.walks.FirstOrDefaultAsync(x => x.Id == id);
+            var existingJob = await dbContext.Jobs.FirstOrDefaultAsync(x => x.Id == id);
 
-            if (existingWalk == null)
+            if (existingJob == null)
             {
                 return null;
             }
                 
-            existingWalk.Name = walk.Name;
-            existingWalk.Description = walk.Description;
-            existingWalk.LengthInKm = walk.LengthInKm;
-            existingWalk.WalkImageUrl = walk.WalkImageUrl;
-            existingWalk.DifficultyId = walk.DifficultyId;
-            existingWalk.RegionId = walk.RegionId;
+            existingJob.Name = Job.Name;
+            existingJob.Description = Job.Description;
+            existingJob.LengthInKm = Job.LengthInKm;
+            existingJob.JobImageUrl = Job.JobImageUrl;
+            existingJob.JobCategoryId = Job.JobCategoryId;
+            existingJob.CompanyId = Job.CompanyId;
 
             await dbContext.SaveChangesAsync();
 
-            return existingWalk;
+            return existingJob;
         }
     }
 }

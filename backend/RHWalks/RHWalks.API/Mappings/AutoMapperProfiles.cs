@@ -8,13 +8,13 @@ namespace JobConnect.API.Mappings
     {
         public AutoMapperProfiles()
         {
-            CreateMap<Region, RegionDto>().ReverseMap();
-            CreateMap<AddRegionRequestDto, Region>().ReverseMap();
-            CreateMap<UpdateRegionRequestDto, Region>().ReverseMap();
-            CreateMap<AddWalkRequestDto, Walk>().ReverseMap();
-            CreateMap<Walk, WalkDto>().ReverseMap();
-            CreateMap<Difficulty, DifficultyDto>().ReverseMap();
-            CreateMap<UpdateWalkRequestDto, Walk>().ReverseMap();
+            CreateMap<Company, CompanyDto>().ReverseMap();
+            CreateMap<AddCompanyRequestDto, Company>().ReverseMap();
+            CreateMap<UpdateCompanyRequestDto, Company>().ReverseMap();
+            CreateMap<AddJobRequestDto, Job>().ReverseMap();
+            CreateMap<Job, JobDto>().ReverseMap();
+            CreateMap<JobCategory, JobCategoryDto>().ReverseMap();
+            CreateMap<UpdateJobRequestDto, Job>().ReverseMap();
 
         }
     }

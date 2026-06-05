@@ -23,7 +23,7 @@ builder.Services.AddSwaggerGen(options =>
     {
         Title = "JobConnect API",
         Version = "v1",
-        Description = "API for managing walking routes."
+        Description = "API for managing Jobing routes."
     });
 
     options.AddSecurityDefinition(JwtBearerDefaults.AuthenticationScheme, new OpenApiSecurityScheme
@@ -63,11 +63,11 @@ builder.Services.AddDbContext<JobConnectAuthDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("JobConnectAuthConnectionString")));
 
 // Repositories
-builder.Services.AddScoped<IRegionRepository, SQLRegionRepository>();
-builder.Services.AddScoped<IWalkRepository, SQLWalkRepository>();
+builder.Services.AddScoped<ICompanyRepository, SQLCompanyRepository>();
+builder.Services.AddScoped<IJobRepository, SQLJobRepository>();
 builder.Services.AddScoped<ITokenRepository, TokenRepository>();
 builder.Services.AddScoped<IImageRepository, LocalImageRepository>();
-builder.Services.AddScoped<IDifficultyRepository, DifficultyRepository>();
+builder.Services.AddScoped<IJobCategoryRepository, JobCategoryRepository>();
 
 // AutoMapper
 builder.Services.AddAutoMapper(typeof(AutoMapperProfiles));

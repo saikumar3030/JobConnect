@@ -2,7 +2,7 @@
 
 namespace JobConnect.API.Models.DTO
 {
-    public class RegionDto
+    public class CompanyDto
     {
         public Guid Id { get; set; }
        
@@ -10,6 +10,6 @@ namespace JobConnect.API.Models.DTO
    
         public string Name { get; set; }
        
-        public string? RegionImageUrl { get; set; }
+        public string? CompanyImageUrl { get; set; }
     }
 }

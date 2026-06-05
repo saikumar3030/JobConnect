@@ -24,70 +24,70 @@ namespace JobConnect.API.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "regions",
+                name: "Companys",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     code = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    RegionImageUrl = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    CompanyImageUrl = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_regions", x => x.Id);
+                    table.PrimaryKey("PK_Companys", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
-                name: "walks",
+                name: "Jobs",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     LengthInKm = table.Column<double>(type: "float", nullable: false),
-                    WalkImageUrl = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    DifficultyId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    RegionId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                    JobImageUrl = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    JobCategoryId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    CompanyId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_walks", x => x.Id);
+                    table.PrimaryKey("PK_Jobs", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_walks_Difficulties_DifficultyId",
-                        column: x => x.DifficultyId,
+                        name: "FK_Jobs_Difficulties_JobCategoryId",
+                        column: x => x.JobCategoryId,
                         principalTable: "Difficulties",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_walks_regions_RegionId",
-                        column: x => x.RegionId,
-                        principalTable: "regions",
+                        name: "FK_Jobs_Companys_CompanyId",
+                        column: x => x.CompanyId,
+                        principalTable: "Companys",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_walks_DifficultyId",
-                table: "walks",
-                column: "DifficultyId");
+                name: "IX_Jobs_JobCategoryId",
+                table: "Jobs",
+                column: "JobCategoryId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_walks_RegionId",
-                table: "walks",
-                column: "RegionId");
+                name: "IX_Jobs_CompanyId",
+                table: "Jobs",
+                column: "CompanyId");
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "walks");
+                name: "Jobs");
 
             migrationBuilder.DropTable(
                 name: "Difficulties");
 
             migrationBuilder.DropTable(
-                name: "regions");
+                name: "Companys");
         }
     }
 }

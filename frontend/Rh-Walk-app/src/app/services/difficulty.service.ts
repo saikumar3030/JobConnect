@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
-export class DifficultyService {
+export class JobCategoryService {
   private apiUrl = 'https://localhost:44376/api/difficulties';
 
   constructor(private http: HttpClient) {}

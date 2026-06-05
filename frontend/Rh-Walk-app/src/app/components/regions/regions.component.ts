@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { RegionService } from '../../services/region.service';
+import { CompanyService } from '../../services/Company.service';
 import { CommonModule } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -9,7 +9,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar'; // <-- Added this
 
 @Component({
-  selector: 'app-regions',
+  selector: 'app-Companys',
   standalone: true,
   imports: [
     CommonModule,
@@ -19,73 +19,73 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar'; //
     MatButtonModule,
     MatSnackBarModule // <-- Import MatSnackBarModule here
   ],
-  templateUrl: './regions.component.html',
-  styleUrls: ['./regions.component.css']
+  templateUrl: './Companys.component.html',
+  styleUrls: ['./Companys.component.css']
 })
-export class RegionsComponent implements OnInit {
-  regionForm!: FormGroup;
+export class CompanysComponent implements OnInit {
+  CompanyForm!: FormGroup;
   isEditMode = false;
-  regionId!: string;
-  regionMessage: string = ''; // Better to have this as string for type safety
+  CompanyId!: string;
+  CompanyMessage: string = ''; // Better to have this as string for type safety
 
   constructor(
     private fb: FormBuilder,
-    private regionService: RegionService,
+    private CompanyService: CompanyService,
     private router: Router,
     private route: ActivatedRoute,
     private snackBar: MatSnackBar // <-- Inject MatSnackBar here
   ) {}
 
   ngOnInit(): void {
-    this.regionForm = this.fb.group({
+    this.CompanyForm = this.fb.group({
       name: ['', Validators.required],
       code: ['', Validators.required],
-      regionImageUrl: ['']
+      CompanyImageUrl: ['']
     });
 
     this.route.paramMap.subscribe(params => {
       const id = params.get('id');
       if (id) {
         this.isEditMode = true;
-        this.regionId = id;
-        this.loadRegion(id);
+        this.CompanyId = id;
+        this.loadCompany(id);
       }
     });
   }
 
-  loadRegion(id: string): void {
-    this.regionService.getRegionById(id).subscribe(region => {
-      this.regionForm.patchValue({
-        name: region.name,
-        code: region.code,
-        regionImageUrl: region.regionImageUrl
+  loadCompany(id: string): void {
+    this.CompanyService.getCompanyById(id).subscribe(Company => {
+      this.CompanyForm.patchValue({
+        name: Company.name,
+        code: Company.code,
+        CompanyImageUrl: Company.CompanyImageUrl
       });
     });
   }
 
   onSubmit(): void {
-    if (this.regionForm.invalid) {
-      this.regionMessage = 'Please correct the errors in the form.';
+    if (this.CompanyForm.invalid) {
+      this.CompanyMessage = 'Please correct the errors in the form.';
       return;
     }
 
-    const regionData = this.regionForm.value;
+    const CompanyData = this.CompanyForm.value;
 
     if (this.isEditMode) {
-      this.regionService.updateRegion(this.regionId, regionData).subscribe({
+      this.CompanyService.updateCompany(this.CompanyId, CompanyData).subscribe({
         next: () => {
-          this.regionMessage = '';
-          this.snackBar.open('Region updated successfully!', 'Close', {
+          this.CompanyMessage = '';
+          this.snackBar.open('Company updated successfully!', 'Close', {
             duration: 3000,
             verticalPosition: 'top',
             horizontalPosition: 'center'
           });
-          this.router.navigate(['//region-management'], { state: { successMessage: 'Region updated successfully!' } });
+          this.router.navigate(['//Company-management'], { state: { successMessage: 'Company updated successfully!' } });
         },
         error: (err) => {
           console.error('Update failed:', err);
-          this.regionMessage = 'Failed to update region. Please try again.';
-          this.snackBar.open('Failed to update region.', 'Close', {
+          this.CompanyMessage = 'Failed to update Company. Please try again.';
+          this.snackBar.open('Failed to update Company.', 'Close', {
             duration: 4000,
             verticalPosition: 'top',
             horizontalPosition: 'center'
@@ -93,20 +93,20 @@ export class RegionsComponent implements OnInit {
         }
       });
     } else {
-      this.regionService.addRegion(regionData).subscribe({
+      this.CompanyService.addCompany(CompanyData).subscribe({
         next: () => {
-          this.regionMessage = '';
-          this.snackBar.open('Region added successfully!', 'Close', {
+          this.CompanyMessage = '';
+          this.snackBar.open('Company added successfully!', 'Close', {
             duration: 3000,
             verticalPosition: 'top',
             horizontalPosition: 'center'
           });
-          this.router.navigate(['//region-management'], { state: { successMessage: 'Region added successfully!' } });
+          this.router.navigate(['//Company-management'], { state: { successMessage: 'Company added successfully!' } });
         },
         error: (err) => {
           console.error('Add failed:', err);
-          this.regionMessage = 'Failed to add region. Please try again.';
-          this.snackBar.open('Failed to add region.', 'Close', {
+          this.CompanyMessage = 'Failed to add Company. Please try again.';
+          this.snackBar.open('Failed to add Company.', 'Close', {
             duration: 4000,
             verticalPosition: 'top',
             horizontalPosition: 'center'

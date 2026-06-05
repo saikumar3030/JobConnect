@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace JobConnect.API.Migrations
 {
     /// <inheritdoc />
-    public partial class SeedingDataforDifficultiesandRegions : Migration
+    public partial class SeedingDataforDifficultiesandCompanys : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -24,8 +24,8 @@ namespace JobConnect.API.Migrations
                 });
 
             migrationBuilder.InsertData(
-                table: "regions",
-                columns: new[] { "Id", "Name", "RegionImageUrl", "code" },
+                table: "Companys",
+                columns: new[] { "Id", "Name", "CompanyImageUrl", "code" },
                 values: new object[,]
                 {
                     { new Guid("14ceba71-4b51-4777-9b17-46602cf66153"), "Jeddah", null, "Jed" },
@@ -56,32 +56,32 @@ namespace JobConnect.API.Migrations
                 keyValue: new Guid("f808ddcd-b5e5-4d80-b732-1ca523e48434"));
 
             migrationBuilder.DeleteData(
-                table: "regions",
+                table: "Companys",
                 keyColumn: "Id",
                 keyValue: new Guid("14ceba71-4b51-4777-9b17-46602cf66153"));
 
             migrationBuilder.DeleteData(
-                table: "regions",
+                table: "Companys",
                 keyColumn: "Id",
                 keyValue: new Guid("6884f7d7-ad1f-4101-8df3-7a6fa7387d81"));
 
             migrationBuilder.DeleteData(
-                table: "regions",
+                table: "Companys",
                 keyColumn: "Id",
                 keyValue: new Guid("906cb139-415a-4bbb-a174-1a1faf9fb1f6"));
 
             migrationBuilder.DeleteData(
-                table: "regions",
+                table: "Companys",
                 keyColumn: "Id",
                 keyValue: new Guid("cfa06ed2-bf65-4b65-93ed-c9d286ddb0de"));
 
             migrationBuilder.DeleteData(
-                table: "regions",
+                table: "Companys",
                 keyColumn: "Id",
                 keyValue: new Guid("f077a22e-4248-4bf6-b564-c7cf4e250263"));
 
             migrationBuilder.DeleteData(
-                table: "regions",
+                table: "Companys",
                 keyColumn: "Id",
                 keyValue: new Guid("f7248fc3-2585-4efb-8d1d-1c555f4087f6"));
         }

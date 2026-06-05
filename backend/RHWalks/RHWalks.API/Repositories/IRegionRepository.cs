@@ -2,17 +2,17 @@
 
 namespace JobConnect.API.Repositories
 {
-    public interface IRegionRepository
+    public interface ICompanyRepository
     {
-        Task<List<Region>>GetAllAsync();
+        Task<List<Company>>GetAllAsync();
 
-        Task<Region?> GetByIdAsync(Guid Id);
+        Task<Company?> GetByIdAsync(Guid Id);
 
-        Task<Region> CreateAsync(Region region);
+        Task<Company> CreateAsync(Company Company);
 
-        Task<Region?> UpdateAsync(Guid id, Region region);
+        Task<Company?> UpdateAsync(Guid id, Company Company);
 
-        Task<Region?> DeleteAsync(Guid id);
+        Task<Company?> DeleteAsync(Guid id);
 
     }
 }

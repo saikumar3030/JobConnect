@@ -3,28 +3,28 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
-export class WalkService {
-  private apiUrl = 'https://localhost:44376/api/walks'; // Adjust your base URL
+export class JobService {
+  private apiUrl = 'https://localhost:44376/api/Jobs'; // Adjust your base URL
 
   constructor(private http: HttpClient) {}
 
-  getAllWalks(): Observable<any[]> {
+  getAllJobs(): Observable<any[]> {
     return this.http.get<any[]>(this.apiUrl);
   }
 
-  getWalkById(id: string): Observable<any> {
+  getJobById(id: string): Observable<any> {
     return this.http.get<any>(`${this.apiUrl}/${id}`);
   }
 
-  addWalk(walk: any): Observable<any> {
-    return this.http.post<any>(this.apiUrl, walk);
+  addJob(Job: any): Observable<any> {
+    return this.http.post<any>(this.apiUrl, Job);
   }
 
-  updateWalk(id: string, walk: any): Observable<any> {
-    return this.http.put<any>(`${this.apiUrl}/${id}`, walk);
+  updateJob(id: string, Job: any): Observable<any> {
+    return this.http.put<any>(`${this.apiUrl}/${id}`, Job);
   }
 
-  deleteWalk(id: string): Observable<any> {
+  deleteJob(id: string): Observable<any> {
     return this.http.delete<any>(`${this.apiUrl}/${id}`);
   }
 }

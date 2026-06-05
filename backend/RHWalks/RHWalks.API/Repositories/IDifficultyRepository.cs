@@ -2,8 +2,8 @@
 
 namespace JobConnect.API.Repositories
 {
-    public interface IDifficultyRepository
+    public interface IJobCategoryRepository
     {
-        Task<IEnumerable<Difficulty>> GetAllAsync();
+        Task<IEnumerable<JobCategory>> GetAllAsync();
     }
 }

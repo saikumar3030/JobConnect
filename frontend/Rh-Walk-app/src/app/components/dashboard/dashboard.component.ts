@@ -8,8 +8,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { CommonModule } from '@angular/common';
 
 import { AuthService } from '../../services/auth.service';
-import { WalkService } from '../../services/walk.service';
-import { RegionService } from '../../services/region.service';
+import { JobService } from '../../services/Job.service';
+import { CompanyService } from '../../services/Company.service';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -38,18 +38,18 @@ import { MatSortModule } from '@angular/material/sort';
 })
 export class DashboardComponent implements OnInit, AfterViewInit {
   userRole = '';
-  regionsDataSource = new MatTableDataSource<any>();
-  walksDataSource = new MatTableDataSource<any>();
+  CompanysDataSource = new MatTableDataSource<any>();
+  JobsDataSource = new MatTableDataSource<any>();
 
-  walksDisplayedColumns: string[] = ['name', 'region', 'length', 'difficulty', 'actions'];
+  JobsDisplayedColumns: string[] = ['name', 'Company', 'length', 'JobCategory', 'actions'];
 
-  @ViewChild('walksPaginator') walksPaginator!: MatPaginator;
-  @ViewChild('walksSort') walksSort!: MatSort;
+  @ViewChild('JobsPaginator') JobsPaginator!: MatPaginator;
+  @ViewChild('JobsSort') JobsSort!: MatSort;
 
   constructor(
     private authService: AuthService,
-    private walkService: WalkService,
-    private regionService: RegionService,
+    private JobService: JobService,
+    private CompanyService: CompanyService,
     private router: Router,
     private dialog: MatDialog,
     private snackBar: MatSnackBar
@@ -57,27 +57,27 @@ export class DashboardComponent implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     this.userRole = this.authService.getUserRoles().join(', ') || 'Unknown';
-    this.loadWalks();
+    this.loadJobs();
 
   }
 
   ngAfterViewInit(): void {
-    this.walksDataSource.paginator = this.walksPaginator;
+    this.JobsDataSource.paginator = this.JobsPaginator;
 
     // Optional: Set sorting if needed
-    this.walksDataSource.sort = this.walksSort;
+    this.JobsDataSource.sort = this.JobsSort;
   }
 
-  loadWalks(): void {
-    this.walkService.getAllWalks().subscribe(walks => {
-      this.walksDataSource.data = walks;
-      this.walksDataSource.sort = this.walksSort;
+  loadJobs(): void {
+    this.JobService.getAllJobs().subscribe(Jobs => {
+      this.JobsDataSource.data = Jobs;
+      this.JobsDataSource.sort = this.JobsSort;
     });
   }
 
-  applyWalkFilter(event: Event): void {
+  applyJobFilter(event: Event): void {
     const value = (event.target as HTMLInputElement).value.trim().toLowerCase();
-    this.walksDataSource.filter = value;
+    this.JobsDataSource.filter = value;
   }
 
   logout(): void {
@@ -85,37 +85,37 @@ export class DashboardComponent implements OnInit, AfterViewInit {
     this.router.navigate(['/login']);
   }
 
-  addWalk(): void {
-    this.router.navigate(['/walks/add']);
+  addJob(): void {
+    this.router.navigate(['/Jobs/add']);
   }
 
   goToUploadImage(): void {
     this.router.navigate(['/images/add']);
   }
 
-  editWalk(walk: any): void {
-    this.router.navigate(['/walks/edit', walk.id]);
+  editJob(Job: any): void {
+    this.router.navigate(['/Jobs/edit', Job.id]);
   }
 
-  goToRegion(): void {
-    this.router.navigate(['/region-management']);
+  goToCompany(): void {
+    this.router.navigate(['/Company-management']);
   }
 
 
 
-  deleteWalk(walk: any): void {
+  deleteJob(Job: any): void {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       data: {
-        title: 'Delete Walk',
-        message: `Are you sure you want to delete the walk "${walk.name}"?`
+        title: 'Delete Job',
+        message: `Are you sure you want to delete the Job "${Job.name}"?`
       }
     });
 
     dialogRef.afterClosed().subscribe(confirmed => {
       if (confirmed) {
-        this.walkService.deleteWalk(walk.id).subscribe(() => {
-          this.loadWalks();
-          this.showSuccessMessage('Walk deleted successfully.');
+        this.JobService.deleteJob(Job.id).subscribe(() => {
+          this.loadJobs();
+          this.showSuccessMessage('Job deleted successfully.');
         });
       }
     });

@@ -2,8 +2,8 @@ import { Routes } from '@angular/router';
 import { LoginComponent } from './components/login/login.component';
 import { RegisterComponent } from './components/register/register.component';
 import { DashboardComponent } from './components/dashboard/dashboard.component';
-import { WalksComponent } from './components/walks/walks.component';
-import { RegionsComponent } from './components/regions/regions.component';
+import { JobsComponent } from './components/Jobs/Jobs.component';
+import { CompanysComponent } from './components/Companys/Companys.component';
 import { ImagesComponent } from './components/images/images.component';
 import { authGuard } from './guards/auth.guard';
 import { roleGuard } from './guards/role.guard';
@@ -18,13 +18,13 @@ export const routes: Routes = [
     { path: 'images', component: ImagesComponent, canActivate: [roleGuard], data: { expectedRoles: ['Writer'] } },
   ]},
 
-  // Add/Edit Walk Routes
-  { path: 'walks/add', component: WalksComponent, canActivate: [authGuard, roleGuard], data: { expectedRoles: ['Writer'] } },
-  { path: 'walks/edit/:id', component: WalksComponent, canActivate: [authGuard, roleGuard], data: { expectedRoles: ['Writer'] } },
+  // Add/Edit Job Routes
+  { path: 'Jobs/add', component: JobsComponent, canActivate: [authGuard, roleGuard], data: { expectedRoles: ['Writer'] } },
+  { path: 'Jobs/edit/:id', component: JobsComponent, canActivate: [authGuard, roleGuard], data: { expectedRoles: ['Writer'] } },
 
-  // Add/Edit Region Routes
-  { path: 'regions/add', component: RegionsComponent, canActivate: [authGuard, roleGuard], data: { expectedRoles: ['Writer'] } },
-  { path: 'regions/edit/:id', component: RegionsComponent, canActivate: [authGuard, roleGuard], data: { expectedRoles: ['Writer'] } },
+  // Add/Edit Company Routes
+  { path: 'Companys/add', component: CompanysComponent, canActivate: [authGuard, roleGuard], data: { expectedRoles: ['Writer'] } },
+  { path: 'Companys/edit/:id', component: CompanysComponent, canActivate: [authGuard, roleGuard], data: { expectedRoles: ['Writer'] } },
 
   // Add/Edit Images Routes
   { path: 'images/add', component: ImagesComponent, canActivate: [authGuard, roleGuard], data: { expectedRoles: ['Writer'] } },
@@ -32,8 +32,8 @@ export const routes: Routes = [
 
   // Default redirect
   {
-    path: 'region-management',
-    loadComponent: () => import('./components/region-management/region-management.component').then(m => m.RegionComponent)
+    path: 'Company-management',
+    loadComponent: () => import('./components/Company-management/Company-management.component').then(m => m.CompanyComponent)
   },
 
   { path: '', redirectTo: 'login', pathMatch: 'full' },

@@ -4,60 +4,60 @@ using JobConnect.API.Models.Domain;
 
 namespace JobConnect.API.Repositories
 {
-    public class SQLRegionRepository : IRegionRepository
+    public class SQLCompanyRepository : ICompanyRepository
     {
         private readonly JobConnectDbContext dbContext;
 
-        public SQLRegionRepository(JobConnectDbContext dbContext)
+        public SQLCompanyRepository(JobConnectDbContext dbContext)
         {
             this.dbContext = dbContext;
         }
-        public async Task<List<Region>> GetAllAsync()
+        public async Task<List<Company>> GetAllAsync()
         {
-           return await dbContext.regions.ToListAsync();
+           return await dbContext.Companys.ToListAsync();
         }
 
-        public async Task<Region?> GetByIdAsync(Guid Id)
+        public async Task<Company?> GetByIdAsync(Guid Id)
         {
-            return await dbContext.regions.FirstOrDefaultAsync(x => x.Id == Id);
+            return await dbContext.Companys.FirstOrDefaultAsync(x => x.Id == Id);
         }
 
-        public async Task<Region> CreateAsync(Region region)
+        public async Task<Company> CreateAsync(Company Company)
         {
-            await dbContext.regions.AddAsync(region);
+            await dbContext.Companys.AddAsync(Company);
             await dbContext.SaveChangesAsync();
-            return region;
+            return Company;
         }
 
-        public async Task<Region?> UpdateAsync(Guid id, Region region)
+        public async Task<Company?> UpdateAsync(Guid id, Company Company)
         {
-            var existingRegion = await dbContext.regions.FirstOrDefaultAsync(x => x.Id == id);
+            var existingCompany = await dbContext.Companys.FirstOrDefaultAsync(x => x.Id == id);
 
-            if (existingRegion == null)
+            if (existingCompany == null)
             {
                 return null;
             }
 
-            existingRegion.code = region.code;
-            existingRegion.Name = region.Name;
-            existingRegion.RegionImageUrl = region.RegionImageUrl;
+            existingCompany.code = Company.code;
+            existingCompany.Name = Company.Name;
+            existingCompany.CompanyImageUrl = Company.CompanyImageUrl;
 
             await dbContext.SaveChangesAsync();
-            return existingRegion;
+            return existingCompany;
         }
 
-        public async Task<Region?> DeleteAsync(Guid id)
+        public async Task<Company?> DeleteAsync(Guid id)
         {
-            var existingRegion = await dbContext.regions.FirstOrDefaultAsync(x => x.Id == id);
+            var existingCompany = await dbContext.Companys.FirstOrDefaultAsync(x => x.Id == id);
 
-            if (existingRegion == null)
+            if (existingCompany == null)
             {
                 return null;
             }
 
-            dbContext.regions.Remove(existingRegion);
+            dbContext.Companys.Remove(existingCompany);
             await dbContext.SaveChangesAsync();
-            return existingRegion;
+            return existingCompany;
         }
     }
 }

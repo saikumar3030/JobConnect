@@ -12,106 +12,106 @@ using System.Runtime.InteropServices.Marshalling;
 
 namespace JobConnect.API.Controllers
 {
-    // https://localhost:portnumber/api/regions
+    // https://localhost:portnumber/api/Companys
     [Route("api/[controller]")]
     [ApiController]
-    public class RegionsController : ControllerBase
+    public class CompanysController : ControllerBase
     {
         private readonly JobConnectDbContext dbContext;
-        private readonly IRegionRepository regionRepository;
+        private readonly ICompanyRepository CompanyRepository;
         private readonly IMapper mapper;
-        private readonly ILogger<RegionsController> logger;
+        private readonly ILogger<CompanysController> logger;
 
-        public RegionsController(JobConnectDbContext dbContext,
-            IRegionRepository regionRepository,
+        public CompanysController(JobConnectDbContext dbContext,
+            ICompanyRepository CompanyRepository,
             IMapper mapper,
-            ILogger<RegionsController> logger)
+            ILogger<CompanysController> logger)
         {
             this.dbContext = dbContext;
-            this.regionRepository = regionRepository;
+            this.CompanyRepository = CompanyRepository;
             this.mapper = mapper;
             this.logger = logger;
         }
 
-        // GET ALL REGIONS
-        // GET: https://localhost:portnumber/api/regions
+        // GET ALL CompanyS
+        // GET: https://localhost:portnumber/api/Companys
         [Authorize(Roles = "Reader,Writer")]
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            var regionsDomain = await regionRepository.GetAllAsync();
-            return Ok(mapper.Map<List<RegionDto>>(regionsDomain));
+            var CompanysDomain = await CompanyRepository.GetAllAsync();
+            return Ok(mapper.Map<List<CompanyDto>>(CompanysDomain));
         }
 
 
-        // GET SINGLE REGION (Get Region By ID)
-        // GET: https://localhost:portnumber/api/regions/{id}
+        // GET SINGLE Company (Get Company By ID)
+        // GET: https://localhost:portnumber/api/Companys/{id}
         [Authorize(Roles = "Reader,Writer")]
         [HttpGet]
         [Route("{id:Guid}")]
         public async Task<IActionResult> GetById([FromRoute] Guid id)
         {
-            var regionDomain = await regionRepository.GetByIdAsync(id);
+            var CompanyDomain = await CompanyRepository.GetByIdAsync(id);
 
-            if (regionDomain == null)
+            if (CompanyDomain == null)
             {
                 return NotFound();
             }
 
-            return Ok(mapper.Map<RegionDto>(regionDomain));
+            return Ok(mapper.Map<CompanyDto>(CompanyDomain));
         }
 
 
-        // POST To Create New Region
-        // POST: https://localhost:portnumber/api/regions
+        // POST To Create New Company
+        // POST: https://localhost:portnumber/api/Companys
         [Authorize(Roles = "Reader,Writer")]
         [HttpPost]
         [ValidateModel]
-        public async Task<IActionResult> Create([FromBody] AddRegionRequestDto addRegionRequestDto)
+        public async Task<IActionResult> Create([FromBody] AddCompanyRequestDto addCompanyRequestDto)
         {
-            var regionModel = mapper.Map<Region>(addRegionRequestDto);
-            regionModel = await regionRepository.CreateAsync(regionModel);
-            var regionDto = mapper.Map<RegionDto>(regionModel);
+            var CompanyModel = mapper.Map<Company>(addCompanyRequestDto);
+            CompanyModel = await CompanyRepository.CreateAsync(CompanyModel);
+            var CompanyDto = mapper.Map<CompanyDto>(CompanyModel);
 
-            return CreatedAtAction(nameof(GetById), new { id = regionDto.Id }, regionDto);
+            return CreatedAtAction(nameof(GetById), new { id = CompanyDto.Id }, CompanyDto);
         }
 
 
-        // Update region
-        // PUT: https://localhost:portnumber/api/regions/{id}
+        // Update Company
+        // PUT: https://localhost:portnumber/api/Companys/{id}
         [Authorize(Roles = "Reader,Writer")]
         [HttpPut]
         [Route("{id:Guid}")]
         [ValidateModel]
-        public async Task<IActionResult> Update([FromRoute] Guid id, [FromBody] UpdateRegionRequestDto updateRegionRequestDto)
+        public async Task<IActionResult> Update([FromRoute] Guid id, [FromBody] UpdateCompanyRequestDto updateCompanyRequestDto)
         {
-            var regionModel = mapper.Map<Region>(updateRegionRequestDto);
-            regionModel = await regionRepository.UpdateAsync(id, regionModel);
+            var CompanyModel = mapper.Map<Company>(updateCompanyRequestDto);
+            CompanyModel = await CompanyRepository.UpdateAsync(id, CompanyModel);
 
-            if (regionModel == null)
+            if (CompanyModel == null)
             {
                 return NotFound();
             }
 
-            return Ok(mapper.Map<RegionDto>(regionModel));
+            return Ok(mapper.Map<CompanyDto>(CompanyModel));
         }
 
 
-        // Delete Region
-        // DELETE: https://localhost:portnumber/api/regions/{id}
+        // Delete Company
+        // DELETE: https://localhost:portnumber/api/Companys/{id}
         [Authorize(Roles = "Reader,Writer")]
         [HttpDelete]
         [Route("{id:Guid}")]
         public async Task<IActionResult> Delete([FromRoute] Guid id)
         {
-            var regionModel = await regionRepository.DeleteAsync(id);
+            var CompanyModel = await CompanyRepository.DeleteAsync(id);
 
-            if (regionModel == null)
+            if (CompanyModel == null)
             {
                 return NotFound();
             }
 
-            return Ok(mapper.Map<RegionDto>(regionModel));
+            return Ok(mapper.Map<CompanyDto>(CompanyModel));
         }
 
     }

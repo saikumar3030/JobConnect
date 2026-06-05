@@ -2,7 +2,7 @@
 
 namespace JobConnect.API.Models.DTO
 {
-    public class AddRegionRequestDto
+    public class AddCompanyRequestDto
     {
         [Required]
         [MinLength(3 , ErrorMessage = "Code has to be a minimum 3 characters")]
@@ -14,7 +14,7 @@ namespace JobConnect.API.Models.DTO
 
         public string Name { get; set; }
 
-        public string? RegionImageUrl { get; set; }
+        public string? CompanyImageUrl { get; set; }
 
     }
 }

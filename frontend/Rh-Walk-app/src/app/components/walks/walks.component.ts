@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { WalkService } from '../../services/walk.service';
-import { RegionService } from '../../services/region.service';
-import { DifficultyService } from '../../services/difficulty.service';
+import { JobService } from '../../services/Job.service';
+import { CompanyService } from '../../services/Company.service';
+import { JobCategoryService } from '../../services/JobCategory.service';
 import { CommonModule } from '@angular/common';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -12,7 +12,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 @Component({
-  selector: 'app-walks',
+  selector: 'app-Jobs',
   standalone: true,
   imports: [
     CommonModule,
@@ -22,99 +22,99 @@ import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
     MatSelectModule,
     MatButtonModule
   ],
-  templateUrl: './walks.component.html',
-  styleUrls: ['./walks.component.css']
+  templateUrl: './Jobs.component.html',
+  styleUrls: ['./Jobs.component.css']
 })
-export class WalksComponent implements OnInit {
-  walkForm!: FormGroup;
+export class JobsComponent implements OnInit {
+  JobForm!: FormGroup;
   isEditMode = false;
-  walkId!: string;
+  JobId!: string;
 
   difficulties: any[] = [];
-  regions: any[] = [];
-walkMessage: any;
+  Companys: any[] = [];
+JobMessage: any;
 
   constructor(
     private fb: FormBuilder,
-    private walkService: WalkService,
-    private regionService: RegionService,
-    private difficultyService: DifficultyService,
+    private JobService: JobService,
+    private CompanyService: CompanyService,
+    private JobCategoryService: JobCategoryService,
     private router: Router,
     private route: ActivatedRoute,
     private snackBar: MatSnackBar,
   ) {}
 
   ngOnInit(): void {
-    this.walkForm = this.fb.group({
+    this.JobForm = this.fb.group({
       name: ['', Validators.required],
       description: ['', Validators.required],
       lengthInKm: ['', [Validators.required, Validators.min(0.1)]],
-      walkImageUrl: [''],
-      difficultyId: ['', Validators.required],
-      regionId: ['', Validators.required]
+      JobImageUrl: [''],
+      JobCategoryId: ['', Validators.required],
+      CompanyId: ['', Validators.required]
     });
 
-    this.loadRegions();
+    this.loadCompanys();
     this.loadDifficulties();
 
     this.route.paramMap.subscribe(params => {
       const id = params.get('id');
       if (id) {
         this.isEditMode = true;
-        this.walkId = id;
-        this.loadWalk(id);
+        this.JobId = id;
+        this.loadJob(id);
       }
     });
   }
 
-  loadRegions(): void {
-    this.regionService.getAllRegions().subscribe(regions => {
-      this.regions = regions;
+  loadCompanys(): void {
+    this.CompanyService.getAllCompanys().subscribe(Companys => {
+      this.Companys = Companys;
     });
   }
 
   loadDifficulties(): void {
-    this.difficultyService.getAllDifficulties().subscribe(difficulties => {
+    this.JobCategoryService.getAllDifficulties().subscribe(difficulties => {
       this.difficulties = difficulties;
     });
   }
 
-  loadWalk(id: string): void {
-    this.walkService.getWalkById(id).subscribe(walk => {
-      this.walkForm.patchValue({
-        name: walk.name,
-        description: walk.description,
-        lengthInKm: walk.lengthInKm,
-        walkImageUrl: walk.walkImageUrl,
-        difficultyId: walk.difficultyId,
-        regionId: walk.regionId
+  loadJob(id: string): void {
+    this.JobService.getJobById(id).subscribe(Job => {
+      this.JobForm.patchValue({
+        name: Job.name,
+        description: Job.description,
+        lengthInKm: Job.lengthInKm,
+        JobImageUrl: Job.JobImageUrl,
+        JobCategoryId: Job.JobCategoryId,
+        CompanyId: Job.CompanyId
       });
     });
   }
 
   onSubmit(): void {
-    if (this.walkForm.invalid) {
-      this.walkMessage = 'Please correct the errors in the form.'; // Inline message
+    if (this.JobForm.invalid) {
+      this.JobMessage = 'Please correct the errors in the form.'; // Inline message
       return;
     }
 
-    const walkData = this.walkForm.value;
+    const JobData = this.JobForm.value;
 
     if (this.isEditMode) {
-      this.walkService.updateWalk(this.walkId, walkData).subscribe({
+      this.JobService.updateJob(this.JobId, JobData).subscribe({
         next: () => {
-          this.walkMessage = '';
-          this.snackBar.open('Walk updated successfully!', 'Close', {
+          this.JobMessage = '';
+          this.snackBar.open('Job updated successfully!', 'Close', {
             duration: 3000,
             verticalPosition: 'top',
             horizontalPosition: 'center'
           });
-          this.router.navigate(['/dashboard'], { state: { successMessage: 'Walk updated successfully!' } });
+          this.router.navigate(['/dashboard'], { state: { successMessage: 'Job updated successfully!' } });
         },
         error: (err) => {
           console.error('Update failed:', err);
-          this.walkMessage = 'Failed to update walk. Please try again.';
-          this.snackBar.open('Failed to update walk.', 'Close', {
+          this.JobMessage = 'Failed to update Job. Please try again.';
+          this.snackBar.open('Failed to update Job.', 'Close', {
             duration: 4000,
             verticalPosition: 'top',
             horizontalPosition: 'center'
@@ -122,20 +122,20 @@ walkMessage: any;
         }
       });
     } else {
-      this.walkService.addWalk(walkData).subscribe({
+      this.JobService.addJob(JobData).subscribe({
         next: () => {
-          this.walkMessage = '';
-          this.snackBar.open('Walk added successfully!', 'Close', {
+          this.JobMessage = '';
+          this.snackBar.open('Job added successfully!', 'Close', {
             duration: 3000,
             verticalPosition: 'top',
             horizontalPosition: 'center'
           });
-          this.router.navigate(['/dashboard'], { state: { successMessage: 'Walk added successfully!' } });
+          this.router.navigate(['/dashboard'], { state: { successMessage: 'Job added successfully!' } });
         },
         error: (err) => {
           console.error('Add failed:', err);
-          this.walkMessage = 'Failed to add walk. Please try again.';
-          this.snackBar.open('Failed to add walk.', 'Close', {
+          this.JobMessage = 'Failed to add Job. Please try again.';
+          this.snackBar.open('Failed to add Job.', 'Close', {
             duration: 4000,
             verticalPosition: 'top',
             horizontalPosition: 'center'
